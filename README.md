@@ -1,8 +1,35 @@
 # RAG Q&A Demo (LangChain + OpenRouter)
 
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![LangChain](https://img.shields.io/badge/built%20with-LangChain-1c3c3c)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 A small command-line retrieval-augmented Q&A demo. Point it at a folder of your own
 documents, build an index, and ask questions — answers are grounded in your docs and
 cite the source chunks they came from.
+
+## Demo
+
+```text
+$ python rag.py ingest
+Loaded 1 document(s) -> 2 chunk(s). Embedding...
+Index saved to 'index/'. Ready to ask.
+
+$ python rag.py ask "When do nightly syncs run, and what happens if one fails?"
+
+Nightly syncs run at 02:00 UTC, with each region (US, EU, APAC) syncing
+sequentially. If a region fails, it is retried up to three times before an
+alert is raised.
+
+Sources:
+  [1] docs\sample.md
+      ## Sync schedule Nightly syncs run at 02:00 UTC. Each region (US, EU, APAC)...
+  [2] docs\sample.md
+      ## On-call and alerts Alerts are sent to the #nimbus-oncall Slack channel...
+```
+
+> Example output using the bundled `docs/sample.md`. Asking something the docs don't
+> cover makes the model say it doesn't know — grounding, not hallucination.
 
 ## How it works
 - **Embeddings run locally and free** via `sentence-transformers` (`all-MiniLM-L6-v2`).
@@ -50,3 +77,7 @@ Set in `.env`:
   of free local embeddings.
 - The `ingest` step needs no network (after the first model download); only `ask` calls OpenRouter.
 - Re-run `python rag.py ingest` whenever you change the contents of `docs/`.
+
+## License
+
+[MIT](LICENSE)
